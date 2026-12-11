@@ -8,6 +8,7 @@ T3 Code negotiates ACP v2 preview when supported and falls back to ACP v1 automa
 
 - **From the ACP Registry**: Open **Settings → Providers → Add provider → Show more**, search for an agent compatible with your server, click **Add**, and complete sign-in. Registry agents are third-party code—review an agent's source and license before adding it.
 - **Local ACP command**: Under **Show more → Local ACP command**, enter the executable path/name, literal arguments (one per row—no shell expansion; e.g., `dsh` with `--profile` and `acp`), and a display name.
+- **Lumo Code**: [Install Lumo Code](https://proton.me/lumo/code) and run `lumo login` on the T3 Code server. Under **Show more → Lumo Code**, the wizard fills in `lumo` with the `acp` argument. If the server can't find `lumo` on its `PATH`, enter the full path to the executable.
 
 ## Installation and updates
 
