@@ -190,6 +190,27 @@ describe("AddProviderInstanceDialog environment routing", () => {
     expect(actions.onOpenChange).toHaveBeenCalledWith(false);
   });
 
+  it("adds Lumo Code using its local ACP command in the selected environment", async () => {
+    setup();
+    await using _screen = await render(dialog());
+    await click("Show more");
+    await click("Lumo Code");
+    await click("Next");
+    await click("Add instance");
+
+    expect(settingsHooks.useMutation).toHaveBeenCalledWith(remoteEnvironmentId);
+    expect(settingsHooks.mutate).toHaveBeenCalledWith({
+      operation: "create",
+      instanceId: "acpRegistry_lumo_code",
+      instance: {
+        driver: "acpRegistry",
+        enabled: true,
+        displayName: "Lumo Code",
+        config: { source: "local", commandPath: "lumo", commandArgs: ["acp"] },
+      },
+    });
+  });
+
   it("creates a local command in the selected environment without a sign-in step", async () => {
     setup();
     await using _screen = await render(dialog());
